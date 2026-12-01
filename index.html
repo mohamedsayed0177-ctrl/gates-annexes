@@ -5563,12 +5563,13 @@
 <script>
 (function() {
   const GATES_CLOUD_STORAGE_KEY = "gates_apps_script_url";
+  const GATES_DEFAULT_CLOUD_URL = "https://script.google.com/macros/s/AKfycbx70TdqXyib8Xign_x_Lt2eHZ71LkUHethByy72b0puRprhkyufe1kbm8-qVezb01Ly/exec";
   const GATES_OPERATOR_KEY = "gates_operator_name";
   const GATES_CUSTOM_TEMPLATES_META_KEY = "gates_custom_templates_meta";
   const GATES_ANNEX_VERSION = "2026-11-30-v2";
 
   function getCloudUrl() {
-    return ((typeof safeStorage !== "undefined" && safeStorage.getItem(GATES_CLOUD_STORAGE_KEY)) || "").trim();
+    return ((typeof safeStorage !== "undefined" && safeStorage.getItem(GATES_CLOUD_STORAGE_KEY)) || GATES_DEFAULT_CLOUD_URL).trim();
   }
 
   function setCloudUrl(url) {
